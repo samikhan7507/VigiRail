@@ -4,7 +4,7 @@
  * /api/auth/me on boot so expired tokens never leave a ghost session.
  */
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
-import { TOKEN_KEY, USER_KEY, errMsg, fetchMe, loginUser } from '../lib/api';
+import api, { TOKEN_KEY, USER_KEY, errMsg, fetchMe, loginUser } from '../lib/api';
 
 const AuthContext = createContext(null);
 
@@ -69,6 +69,19 @@ export function AuthProvider({ children }) {
     }
   }, []);
 
+  const loginGoogle = useCallback(async (credential) => {
+    setError('');
+    try {
+      const { data } = await api.post('/api/auth/google', { credential });
+      const profile = { username: data.username, role: data.role, full_name: data.full_name };
+      localStorage.setItem(TOKEN_KEY, data.access_token);
+      localStorage.setItem(USER_KEY, JSON.stringify(profile));
+      setUser(profile);
+    } catch (err) {
+      setError(errMsg(err, 'Google sign-in failed.'));
+    }
+  }, []);
+
   const logout = useCallback(() => {
     localStorage.removeItem(TOKEN_KEY);
     localStorage.removeItem(USER_KEY);
@@ -77,8 +90,8 @@ export function AuthProvider({ children }) {
   }, []);
 
   const value = useMemo(
-    () => ({ user, booting, loading, error, login, logout, setError }),
-    [user, booting, loading, error, login, logout]
+    () => ({ user, booting, loading, error, login, loginGoogle, logout, setError }),
+    [user, booting, loading, error, login, loginGoogle, logout]
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

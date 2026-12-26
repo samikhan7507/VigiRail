@@ -77,3 +77,18 @@ OPERATOR_ASSIGNED_TRAINS = ("12951", "12002")
 
 def get_user(username: str) -> UserRecord | None:
     return USERS.get(username)
+
+
+def _register_admin() -> None:
+    """Owner admin comes from environment variables, never from source code."""
+    from app.core.config import settings
+    from app.core.security import hash_password
+
+    if settings.environment == "production":
+        USERS.pop("admin", None)  # the public demo admin is development-only
+    email = settings.admin_email.strip().lower()
+    if email and settings.admin_password:
+        USERS[email] = UserRecord(email, hash_password(settings.admin_password), ROLE_ADMIN, settings.admin_name)
+
+
+_register_admin()

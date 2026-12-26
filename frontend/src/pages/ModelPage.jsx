@@ -1,7 +1,7 @@
 /**
  * VigiRail — Model page (Admin / Engineer).
  * Real training metrics, feature importances, live class probabilities
- * and the RDSO threshold reference.
+ * and the threshold table.
  */
 import React, { useEffect, useState } from 'react';
 import { useSensor } from '../context/SensorContext';
@@ -11,10 +11,10 @@ import StatCard from '../components/common/StatCard';
 import Icon from '../components/Icon';
 
 const THRESHOLDS = [
-  ['Vibration', '0 – 5 mm/s', '5 – 8 mm/s', '> 8 mm/s', 'RDSO/2019/CG-06'],
+  ['Vibration', '0 – 5 mm/s', '5 – 8 mm/s', '> 8 mm/s', 'Project setting'],
   ['Bearing temperature', '< 70 °C', '70 – 90 °C', '> 90 °C', 'IS 3073 / Railway Board'],
-  ['Acoustic emission', '< 60 dB', '60 – 80 dB', '> 80 dB', 'IEC 60721'],
-  ['Component wear', '< 50 %', '50 – 75 %', '> 75 %', 'RDSO Track Maintenance Manual'],
+  ['Acoustic emission', '< 60 dB', '60 – 80 dB', '> 80 dB', 'Project setting'],
+  ['Component wear', '< 50 %', '50 – 75 %', '> 75 %', 'Project setting'],
 ];
 
 const CLASS_COPY = {
@@ -25,7 +25,7 @@ const CLASS_COPY = {
 
 function FeatureImportance({ importances }) {
   const rows = Object.entries(importances || {}).sort((a, b) => b[1] - a[1]);
-  const colors = ['#60a5fa', '#fbbf24', '#a78bfa', '#34d399'];
+  const colors = ['#a1477f', '#a85d00', '#7a5548', '#5b4a8a'];
   return (
     <>
       {rows.map(([name, value], index) => {
@@ -118,7 +118,7 @@ export default function ModelPage() {
         <h1 className="page-title">Failure-risk model</h1>
         <p className="page-sub">
           StandardScaler → RandomForestClassifier, trained at API startup on synthetic
-          RDSO-calibrated telemetry with a stratified 80/20 hold-out.
+          Synthetic telemetry with a stratified 80/20 hold-out.
         </p>
       </div>
 
@@ -163,7 +163,7 @@ export default function ModelPage() {
       </div>
 
       <div className="grid grid-2">
-        <Card title="Decision thresholds (RDSO reference)" icon="fileText">
+        <Card title="Decision thresholds (project settings)" icon="fileText">
           <div className="table-wrap">
             <table className="table">
               <thead>

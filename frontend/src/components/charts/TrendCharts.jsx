@@ -18,7 +18,7 @@ import { useSensor } from '../../context/SensorContext';
 ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, Filler, Tooltip);
 
 const GRID = 'rgba(148, 163, 184, 0.10)';
-const TICK = '#94a5be';
+const TICK = '#655a61';
 const MAX_POINTS = 30;
 
 ChartJS.defaults.color = TICK;
@@ -59,11 +59,11 @@ function chartOptions(unit, threshold) {
     interaction: { mode: 'index', intersect: false },
     plugins: {
       tooltip: {
-        backgroundColor: '#15213a',
+        backgroundColor: '#ffffff',
         borderColor: 'rgba(148,163,184,0.25)',
         borderWidth: 1,
-        titleColor: '#e6edf7',
-        bodyColor: '#94a5be',
+        titleColor: '#2b2228',
+        bodyColor: '#655a61',
         padding: 10,
         displayColors: false,
         callbacks: {
@@ -146,7 +146,7 @@ export function VibrationChart() {
       seriesKey="vibration"
       title="Vibration trend"
       readValue={(d) => d.sensors.vibration}
-      color="#60a5fa"
+      color="#a1477f"
       unit="mm/s"
       threshold={5}
     />
@@ -159,7 +159,7 @@ export function TempChart() {
       seriesKey="temperature"
       title="Bearing temperature trend"
       readValue={(d) => d.sensors.temperature}
-      color="#fbbf24"
+      color="#a85d00"
       unit="°C"
       threshold={70}
     />

@@ -17,9 +17,9 @@ export const stateLabel = (state) =>
   }[state] || 'Awaiting data');
 
 export const stateDesc = {
-  good: 'All monitored parameters are within RDSO operating limits.',
+  good: 'All monitored parameters are within the configured limits.',
   warn: 'One or more readings are approaching advisory thresholds. Schedule an inspection within 48 hours.',
-  danger: 'Multiple readings exceed critical limits. Halt the service and carry out an emergency inspection.',
+  danger: 'One or more readings exceed critical limits. Halt the service and carry out an emergency inspection.',
 };
 
 /** Colour for a value against warn/danger thresholds. */
@@ -37,11 +37,11 @@ export const severityClass = (severity) =>
 /** Role accent colours (consistent across chips, avatars, banners). */
 export const roleColor = (role) =>
   ({
-    Admin: '#3b82f6',
-    Engineer: '#34d399',
-    Operator: '#fbbf24',
-    Inspector: '#a78bfa',
-  }[role] || '#60a5fa');
+    Admin: '#86336b',
+    Engineer: '#5b4a8a',
+    Operator: '#a85d00',
+    Inspector: '#7a5548',
+  }[role] || '#a1477f');
 
 export const roleInitials = (name = '') => {
   const parts = name.split(/[\s_-]+/).filter(Boolean);

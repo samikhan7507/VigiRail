@@ -2,20 +2,20 @@ import { describe, expect, it } from 'vitest';
 import { can, navForRole } from './nav';
 
 describe('navigation permissions', () => {
-  it('gives operators only the overview', () => {
-    expect(navForRole('Operator').map((i) => i.path)).toEqual(['/']);
+  it('gives operators overview and real data', () => {
+    expect(navForRole('Operator').map((i) => i.path)).toEqual(['/', '/real-data']);
   });
 
   it('gives engineers telemetry + model + system', () => {
-    expect(navForRole('Engineer').map((i) => i.path)).toEqual(['/', '/model', '/system']);
+    expect(navForRole('Engineer').map((i) => i.path)).toEqual(['/', '/real-data', '/model', '/system']);
   });
 
   it('gives inspectors overview + history + reports', () => {
-    expect(navForRole('Inspector').map((i) => i.path)).toEqual(['/', '/history', '/reports']);
+    expect(navForRole('Inspector').map((i) => i.path)).toEqual(['/', '/real-data', '/history', '/reports']);
   });
 
   it('admins see everything', () => {
-    expect(navForRole('Admin')).toHaveLength(5);
+    expect(navForRole('Admin')).toHaveLength(6);
   });
 });
 

@@ -26,9 +26,9 @@ export default defineConfig({
         start_url: '/',
         scope: '/',
         display: 'standalone',
-        orientation: 'portrait-primary',
-        background_color: '#0a0f1a',
-        theme_color: '#0a0f1a',
+        orientation: 'any',
+        background_color: '#faf7f5',
+        theme_color: '#faf7f5',
         categories: ['business', 'productivity', 'utilities'],
         icons: [
           { src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' },

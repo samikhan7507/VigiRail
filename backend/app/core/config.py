@@ -54,6 +54,11 @@ class Settings(BaseSettings):
     login_rate_limit: int = Field(default=10, ge=1, le=1000)  # attempts …
     login_rate_window: int = Field(default=60, ge=1, le=3600)  # … per window (s)
 
+    admin_email: str = ""
+    admin_password: str = ""
+    admin_name: str = "Sami Khan"
+    google_client_id: str = ""
+
     # ── CORS ─────────────────────────────────────────────────────────
     cors_origins: list[str] = Field(default_factory=lambda: list(DEFAULT_ORIGINS))
 

@@ -36,9 +36,9 @@ describe('LoginPage', () => {
     expect(screen.getByRole('button', { name: /sign in/i })).toBeTruthy();
   });
 
-  it('lists all four demo accounts', () => {
+  it('lists the demo accounts', () => {
     renderLogin();
-    for (const name of ['admin', 'engineer', 'operator', 'inspector']) {
+    for (const name of ['engineer', 'operator', 'inspector']) {
       expect(screen.getByText(name)).toBeTruthy();
     }
   });

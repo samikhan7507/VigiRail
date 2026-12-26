@@ -17,8 +17,8 @@ function Logo({ size = 34 }) {
     <svg width={size} height={size} viewBox="0 0 48 48" aria-hidden="true">
       <defs>
         <linearGradient id="vg-logo" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#3b82f6" />
-          <stop offset="100%" stopColor="#1d4ed8" />
+          <stop offset="0%" stopColor="#86336b" />
+          <stop offset="100%" stopColor="#6c2556" />
         </linearGradient>
       </defs>
       <rect width="48" height="48" rx="12" fill="url(#vg-logo)" />

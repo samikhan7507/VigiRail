@@ -23,7 +23,7 @@ from app.models.schemas import (
     SimulateRequest,
     SimulateResponse,
 )
-from app.services.simulator import simulator
+from app.services.simulator import fleet_sim
 from app.services.state import app_state
 from app.services.telemetry import capture_snapshot
 
@@ -92,7 +92,7 @@ def toggle_simulation(
         logger.info("Simulation ON by %s", user.username)
     else:
         app_state.set_failure_mode(False)
-        simulator.reset()
+        fleet_sim.reset()
         app_state.push_alert(
             f"System reset to normal by {user.username}.", "info", "—"
         )

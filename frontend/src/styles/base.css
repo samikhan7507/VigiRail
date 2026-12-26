@@ -51,7 +51,7 @@ svg {
 }
 
 ::selection {
-  background: rgba(59, 130, 246, 0.35);
+  background: rgba(134, 51, 107, 0.35);
 }
 
 ::-webkit-scrollbar {
@@ -66,7 +66,7 @@ svg {
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #24355b;
+  background: #cdbcb8;
 }
 
 /* Screen-reader-only utility */

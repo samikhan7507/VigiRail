@@ -2,8 +2,12 @@
 
 from __future__ import annotations
 
+import os
+
 import pytest
 from fastapi.testclient import TestClient
+
+os.environ["VIGIRAIL_MIN_STEP_SECONDS"] = "0"
 
 from app.core.security import rate_limiter
 from app.main import app

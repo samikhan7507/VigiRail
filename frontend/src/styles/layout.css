@@ -14,7 +14,7 @@
   flex-direction: column;
   width: var(--sidebar-w);
   flex-shrink: 0;
-  background: rgba(10, 15, 26, 0.92);
+  background: rgba(250, 247, 245, 0.92);
   border-right: 1px solid var(--border);
   position: sticky;
   top: 0;
@@ -104,7 +104,7 @@
   gap: 12px;
   min-height: var(--topbar-h);
   padding: 9px 16px;
-  background: rgba(10, 15, 26, 0.88);
+  background: rgba(250, 247, 245, 0.88);
   border-bottom: 1px solid var(--border);
   backdrop-filter: blur(12px);
 }
@@ -166,7 +166,7 @@
   right: 0;
   z-index: 95;
   display: flex;
-  background: rgba(10, 15, 26, 0.96);
+  background: rgba(250, 247, 245, 0.96);
   border-top: 1px solid var(--border);
   backdrop-filter: blur(12px);
   padding-bottom: env(safe-area-inset-bottom, 0);
@@ -245,7 +245,7 @@
   justify-content: center;
   padding: 56px 52px;
   background:
-    linear-gradient(160deg, rgba(37, 99, 235, 0.16), transparent 55%),
+    linear-gradient(160deg, rgba(134, 51, 107, 0.16), transparent 55%),
     var(--surface-1);
   border-right: 1px solid var(--border);
   position: relative;

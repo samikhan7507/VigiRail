@@ -22,7 +22,7 @@ from app.models.schemas import (
     StationInfo,
     TrainSummary,
 )
-from app.services.simulator import simulator
+from app.services.simulator import fleet_sim
 from app.services.state import app_state
 
 DANGER_THRESHOLD = 0.70
@@ -96,7 +96,8 @@ def capture_snapshot(
     tick = app_state.advance_tick() if record else app_state.snapshot()["uptime_ticks"]
 
     # 1. Sensor stream + model inference ──────────────────────────────
-    sensors = simulator.next(failure_mode)
+    simulator = fleet_sim.get(train_number)
+    sensors = simulator.next(failure_mode, advance=record)
     bogies = simulator.generate_bogies(failure_mode)
     preds = ml_model.predict(
         sensors.vibration, sensors.temperature, sensors.acoustic, sensors.wear

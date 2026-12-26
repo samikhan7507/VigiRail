@@ -5,6 +5,7 @@
 
 export const NAV_ITEMS = [
   { path: '/', label: 'Overview', icon: 'gauge', roles: ['Admin', 'Engineer', 'Operator', 'Inspector'] },
+  { path: '/real-data', label: 'Real data', icon: 'activity', roles: ['Admin', 'Engineer', 'Operator', 'Inspector'] },
   { path: '/model', label: 'Model', icon: 'cpu', roles: ['Admin', 'Engineer'] },
   { path: '/system', label: 'System', icon: 'server', roles: ['Admin', 'Engineer'] },
   { path: '/history', label: 'History', icon: 'history', roles: ['Admin', 'Inspector'] },

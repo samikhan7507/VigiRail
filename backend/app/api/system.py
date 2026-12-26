@@ -7,7 +7,9 @@ GET /healthz    — public liveness/readiness probe (Render health checks)
 
 from __future__ import annotations
 
+import json
 import time
+from pathlib import Path
 
 from fastapi import APIRouter, Response, status
 
@@ -54,3 +56,9 @@ def healthz(response: Response) -> HealthResponse:
         model_ready=ready,
         version=settings.app_version,
     )
+
+
+@router.get("/api/real-data")
+def real_data_report() -> dict:
+    """Offline MetroPT-3 evaluation produced by train_real.py."""
+    return json.loads((Path(__file__).parents[1] / "data" / "metropt_report.json").read_text())

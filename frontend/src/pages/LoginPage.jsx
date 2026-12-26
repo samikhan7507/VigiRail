@@ -6,9 +6,10 @@ import React, { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import Icon from '../components/Icon';
 import { roleColor } from '../lib/helpers';
+import GoogleButton from '../components/GoogleButton';
+import InstallButton from '../components/InstallButton';
 
 const DEMO_ACCOUNTS = [
-  { username: 'admin', password: 'admin123', role: 'Admin' },
   { username: 'engineer', password: 'eng456', role: 'Engineer' },
   { username: 'operator', password: 'ops789', role: 'Operator' },
   { username: 'inspector', password: 'insp321', role: 'Inspector' },
@@ -19,8 +20,8 @@ function Logo({ size = 40 }) {
     <svg width={size} height={size} viewBox="0 0 48 48" aria-hidden="true">
       <defs>
         <linearGradient id="vg-login-logo" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#3b82f6" />
-          <stop offset="100%" stopColor="#1d4ed8" />
+          <stop offset="0%" stopColor="#86336b" />
+          <stop offset="100%" stopColor="#6c2556" />
         </linearGradient>
       </defs>
       <rect width="48" height="48" rx="12" fill="url(#vg-login-logo)" />
@@ -86,7 +87,7 @@ export default function LoginPage() {
         <div className="login-badges">
           {[
             { icon: 'shield', text: 'JWT + RBAC' },
-            { icon: 'activity', text: 'RDSO thresholds' },
+            { icon: 'activity', text: 'Threshold safety rules' },
             { icon: 'cpu', text: 'Hold-out evaluated' },
           ].map((badge) => (
             <span key={badge.text} className="badge badge-info">
@@ -120,7 +121,7 @@ export default function LoginPage() {
             )}
 
             <div className="field">
-              <label className="label" htmlFor="username">Username</label>
+              <label className="label" htmlFor="username">Username or email</label>
               <div className="input-wrap">
                 <Icon name="user" size={16} />
                 <input
@@ -152,7 +153,7 @@ export default function LoginPage() {
 
             <button className="btn btn-primary btn-block btn-lg" type="submit" disabled={loading}>
               {loading ? (
-                'Signing in…'
+                'Signing in… (first visit can take a minute)'
               ) : (
                 <>
                   <Icon name="logout" size={16} style={{ transform: 'scaleX(-1)' }} />
@@ -161,6 +162,8 @@ export default function LoginPage() {
               )}
             </button>
           </form>
+          <GoogleButton />
+          <InstallButton />
 
           <div className="divider">Demo accounts — tap to fill</div>
 

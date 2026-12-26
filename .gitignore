@@ -27,3 +27,6 @@ frontend/dev-dist/
 *.log
 nohup.out
 coverage/
+
+# real dataset and trained models
+backend/data/

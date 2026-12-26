@@ -55,7 +55,7 @@ function StatRow() {
       />
       <StatCard
         label="Next service"
-        value={data ? `${data.days_until_service} d` : '—'}
+        value={data ? `~${data.days_until_service} d (rough)` : '—'}
         tone="accent"
         sub="Model-recommended"
         icon="calendar"

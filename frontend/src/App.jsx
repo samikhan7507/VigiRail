@@ -20,6 +20,7 @@ import AppShell from './components/AppShell';
 import LoginPage from './pages/LoginPage';
 import OverviewPage from './pages/OverviewPage';
 import ModelPage from './pages/ModelPage';
+import RealDataPage from './pages/RealDataPage';
 import SystemPage from './pages/SystemPage';
 import HistoryPage from './pages/HistoryPage';
 import ReportsPage from './pages/ReportsPage';
@@ -98,6 +99,7 @@ function AppRoutes() {
         }
       >
         <Route index element={<OverviewPage />} />
+        <Route path="real-data" element={<RealDataPage />} />
         <Route
           path="/model"
           element={<RequireRole roles={['Admin', 'Engineer']}><ModelPage /></RequireRole>}

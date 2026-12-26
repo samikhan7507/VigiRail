@@ -1,10 +1,10 @@
 """
 VigiRail — Sensor simulator.
 
-Produces a random-walk sensor stream that stays inside RDSO safe zones, or
+Produces a random-walk sensor stream that stays inside safe zones, or
 ramps exponentially toward the danger zone when failure simulation is active.
 
-Thresholds (RDSO/2019/CG-06, IS 3073, IEC 60721):
+Illustrative thresholds (not from a verified standard):
                 warn      danger
   vibration     5 mm/s    8 mm/s
   temperature   70 °C     90 °C
@@ -14,8 +14,10 @@ Thresholds (RDSO/2019/CG-06, IS 3073, IEC 60721):
 
 from __future__ import annotations
 
+import os
 import random
 import threading
+import time
 
 from app.models.schemas import (
     BogieStatus,
@@ -49,9 +51,16 @@ class SensorSimulator:
             self.temp = 55.0
             self.acou = 42.0
             self.wear = 18.0
+            self._last: SensorReading | None = None
+            self._at = 0.0
 
-    def next(self, failure_mode: bool) -> SensorReading:
+    def next(self, failure_mode: bool, advance: bool = True) -> SensorReading:
+        """Step at most once per interval, so extra viewers don't speed up time."""
+        gap = float(os.getenv("VIGIRAIL_MIN_STEP_SECONDS", "1.5"))
         with self._lock:
+            if self._last and (not advance or time.monotonic() - self._at < gap):
+                return self._last
+            self._at = time.monotonic()
             if failure_mode:
                 # Accelerating failure ramp toward the danger zone
                 # (wear stands in for cumulative damage, so it climbs fastest).
@@ -65,12 +74,13 @@ class SensorSimulator:
                 self.temp = max(35.0, min(68.0, self.temp + (self._rng.random() - 0.5) * 1.5))
                 self.acou = max(25.0, min(58.0, self.acou + (self._rng.random() - 0.5) * 2.5))
                 self.wear = max(5.0, min(40.0, self.wear + (self._rng.random() - 0.5) * 0.3))
-            return SensorReading(
+            self._last = SensorReading(
                 vibration=round(self.vib, 2),
                 temperature=round(self.temp, 1),
                 acoustic=round(self.acou, 1),
                 wear=round(self.wear, 1),
             )
+            return self._last
 
     # ── Bogies ───────────────────────────────────────────────────────
     @staticmethod
@@ -175,3 +185,20 @@ class SensorSimulator:
 
 # Imported by API routes and tests.
 simulator = SensorSimulator()
+
+
+class SimulatorFleet:
+    """One independent sensor stream per train."""
+
+    def __init__(self) -> None:
+        self._sims: dict[str, SensorSimulator] = {}
+
+    def get(self, train_id: str) -> SensorSimulator:
+        return self._sims.setdefault(train_id, SensorSimulator())
+
+    def reset(self) -> None:
+        for sim in list(self._sims.values()):
+            sim.reset()
+
+
+fleet_sim = SimulatorFleet()

@@ -27,7 +27,7 @@ means — from a plain-language go/no-go view for operators to full model explai
 for engineers.
 
 The system ships with a **simulated IoT layer** (vibration, bearing temperature,
-acoustic emission, wear) calibrated against published RDSO / Railway Board thresholds,
+acoustic emission, wear) using illustrative project thresholds,
 so the whole pipeline — ingestion → inference → alerting → reporting — runs end to end
 without hardware.
 
@@ -154,9 +154,8 @@ Interactive docs: **`/docs`** (Swagger UI). Core endpoints:
 ## ML model
 
 - **Pipeline:** `StandardScaler → RandomForestClassifier` (200 trees, depth 10, balanced classes)
-- **Training data:** 4,000 synthetic samples drawn from RDSO-calibrated ranges
-  (vibration RDSO/2019/CG-06 · bearing temp IS 3073 · acoustic IEC 60721 · wear RDSO
-  track-maintenance limits), with Gaussian sensor noise (σ = 0.6) and 5 % label noise
+- **Training data:** 4,000 synthetic samples drawn from illustrative ranges
+  (project-chosen limits), with Gaussian sensor noise (σ = 0.6) and 5 % label noise
   so classes overlap the way field data does
 - **Evaluation:** stratified **80/20 hold-out** — the dashboard reports *test* metrics
   (≈ 94.5 % accuracy, macro-F1 ≈ 0.93), never train-set accuracy

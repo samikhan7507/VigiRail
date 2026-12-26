@@ -8,7 +8,7 @@ Pipeline
 Training data
 -------------
 Synthetic sensor telemetry generated against published Indian Railways /
-RDSO operating thresholds (vibration, bearing temperature, acoustic emission,
+Project operating thresholds (vibration, bearing temperature, acoustic emission,
 component wear).  Class balance 60/25/15 mirrors the normal / advisory /
 alarm mix seen in wayside-monitoring literature.
 
@@ -41,7 +41,7 @@ logger = logging.getLogger("vigirail.ml")
 FEATURE_NAMES = ("vibration", "temperature", "acoustic", "wear")
 CLASS_LABELS = ("normal", "warning", "critical")
 
-# RDSO-calibrated ranges used by the synthetic generator.  Adjacent classes
+# Illustrative ranges used by the synthetic generator.  Adjacent classes
 # share a boundary band (real telemetry is not cleanly separable), and 5% of
 # labels are deliberately flipped to imitate noisy field annotations.
 _RANGES = {
@@ -70,7 +70,7 @@ class RailwayMLModel:
     # ── Data generation ──────────────────────────────────────────────
     @staticmethod
     def _generate_training_data(n: int = 4000, seed: int = 42):
-        """RDSO-calibrated synthetic samples.
+        """Illustrative synthetic samples.
 
         * Gaussian sensor noise (σ=0.6) models IoT measurement drift.
         * 5% label flips model noisy field annotations, keeping reported
@@ -150,6 +150,12 @@ class RailwayMLModel:
 
         # Weighted failure probability: warnings count partially, criticals fully.
         failure_probability = float(min(1.0, proba[1] * 0.4 + proba[2]))
+        # Safety rule: one sensor over its limit must never be reported healthy.
+        values = (vibration, temperature, acoustic, wear)
+        if any(v >= d for v, d in zip(values, (8, 90, 80, 75), strict=True)):
+            failure_probability = max(failure_probability, 0.85)
+        elif any(v >= w for v, w in zip(values, (5, 70, 60, 50), strict=True)):
+            failure_probability = max(failure_probability, 0.40)
 
         # Normalised feature intensities (0..1) for component decomposition.
         vib_n = min(vibration / 12.0, 1.0)
