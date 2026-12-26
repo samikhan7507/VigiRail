@@ -97,7 +97,9 @@ def capture_snapshot(
 
     # 1. Sensor stream + model inference ──────────────────────────────
     simulator = fleet_sim.get(train_number)
+    previous_reading = simulator._last
     sensors = simulator.next(failure_mode, advance=record)
+    fresh = sensors is not previous_reading
     bogies = simulator.generate_bogies(failure_mode)
     preds = ml_model.predict(
         sensors.vibration, sensors.temperature, sensors.acoustic, sensors.wear
@@ -140,7 +142,7 @@ def capture_snapshot(
             app_state.push_alert(message, "danger", train_number)
 
     # 4. History ──────────────────────────────────────────────────────
-    if record:
+    if record and fresh:
         app_state.push_history(
             {
                 "timestamp": datetime.now(UTC).isoformat(),

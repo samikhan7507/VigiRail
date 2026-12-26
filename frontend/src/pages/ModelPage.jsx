@@ -12,7 +12,7 @@ import Icon from '../components/Icon';
 
 const THRESHOLDS = [
   ['Vibration', '0 – 5 mm/s', '5 – 8 mm/s', '> 8 mm/s', 'Project setting'],
-  ['Bearing temperature', '< 70 °C', '70 – 90 °C', '> 90 °C', 'IS 3073 / Railway Board'],
+  ['Bearing temperature', '< 70 °C', '70 – 90 °C', '> 90 °C', 'Project setting'],
   ['Acoustic emission', '< 60 dB', '60 – 80 dB', '> 80 dB', 'Project setting'],
   ['Component wear', '< 50 %', '50 – 75 %', '> 75 %', 'Project setting'],
 ];
@@ -117,8 +117,7 @@ export default function ModelPage() {
       <div className="page-head">
         <h1 className="page-title">Failure-risk model</h1>
         <p className="page-sub">
-          StandardScaler → RandomForestClassifier, trained at API startup on synthetic
-          Synthetic telemetry with a stratified 80/20 hold-out.
+          StandardScaler → RandomForestClassifier, trained at API startup on synthetic telemetry with a stratified 80/20 hold-out.
         </p>
       </div>
 
